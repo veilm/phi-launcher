@@ -16,7 +16,7 @@
         <DropDownPreference
             android:entries="@array/settings_theme_color_theme_items"
             android:entryValues="@array/settings_theme_color_theme_values"
-            android:defaultValue="DEFAULT"
+            android:defaultValue="DYNAMIC"
             android:key="@string/settings_theme_color_theme_key"
             android:title="@string/settings_theme_color_theme"
             app:useSimpleSummaryProvider="true" />
@@ -48,7 +48,7 @@
         <SwitchPreference
             android:key="@string/settings_theme_monochrome_icons_key"
             android:title="@string/settings_theme_monochrome_icons"
-            android:defaultValue="false" />
+            android:defaultValue="true" />
         <SwitchPreference
             android:key="@string/settings_theme_animations_key"
             android:title="@string/settings_theme_animations"
@@ -110,7 +110,7 @@
         <SwitchPreference
             android:key="@string/settings_functionality_search_web_key"
             android:title="@string/settings_functionality_search_web"
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:summary="@string/settings_functionality_search_web_summary" />
         <SwitchPreference
             android:key="@string/settings_functionality_search_auto_open_keyboard_key"
@@ -171,17 +171,7 @@
         <SwitchPreference
             android:key="@string/settings_apps_hide_bound_apps_key"
             android:title="@string/settings_apps_hide_bound_apps"
-            android:defaultValue="false" />
-
-        <SwitchPreference
-            android:key="@string/settings_apps_hide_paused_apps_key"
-            android:title="@string/settings_apps_hide_paused_apps"
-            android:defaultValue="false" />
-
-        <SwitchPreference
-            android:key="@string/settings_apps_hide_private_space_apps_key"
-            android:title="@string/settings_apps_hide_private_space_apps"
-            android:defaultValue="false" />
+            android:defaultValue="true" />
 
         <DropDownPreference
             android:key="@string/settings_list_layout_key"

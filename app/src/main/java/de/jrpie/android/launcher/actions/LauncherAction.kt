@@ -14,8 +14,6 @@ import de.jrpie.android.launcher.BuildConfig
 import de.jrpie.android.launcher.R
 import de.jrpie.android.launcher.actions.lock.LauncherAccessibilityService
 import de.jrpie.android.launcher.apps.AppFilter
-import de.jrpie.android.launcher.apps.isPrivateSpaceSupported
-import de.jrpie.android.launcher.apps.togglePrivateSpaceLock
 import de.jrpie.android.launcher.preferences.LauncherPreferences
 import de.jrpie.android.launcher.ui.list.AbstractListActivity
 import de.jrpie.android.launcher.ui.list.AppListActivity
@@ -55,22 +53,6 @@ enum class LauncherAction(
         R.drawable.baseline_menu_24,
         ::openAppsList,
         true
-    ),
-    CHOOSE_FROM_PRIVATE_SPACE(
-        "choose_from_private_space",
-        R.string.list_other_list_private_space,
-        R.drawable.baseline_security_24,
-        { context -> openAppsList(context, private = true) },
-        available = { _ ->
-            isPrivateSpaceSupported()
-        }
-    ),
-    TOGGLE_PRIVATE_SPACE_LOCK(
-        "toggle_private_space_lock",
-        R.string.list_other_toggle_private_space_lock,
-        R.drawable.baseline_security_24,
-        ::togglePrivateSpaceLock,
-        available = { _ -> isPrivateSpaceSupported() }
     ),
     VOLUME_UP(
         "volume_up",
@@ -254,8 +236,7 @@ private fun openSettings(context: Context) {
 
 fun openAppsList(
     context: Context,
-    hidden: Boolean = false,
-    private: Boolean = false
+    hidden: Boolean = false
 ) {
     val intent = Intent(context, AppListActivity::class.java)
     intent.putExtra(
@@ -266,17 +247,6 @@ fun openAppsList(
             AppFilter.Companion.AppSetVisibility.HIDDEN
         }
     )
-    intent.putExtra(
-        AbstractListActivity.KEY_PRIVATE_SPACE_VISIBILITY,
-        if (private) {
-            AppFilter.Companion.AppSetVisibility.EXCLUSIVE
-        } else if (!hidden && LauncherPreferences.apps().hidePrivateSpaceApps()) {
-            AppFilter.Companion.AppSetVisibility.HIDDEN
-        } else {
-            AppFilter.Companion.AppSetVisibility.VISIBLE
-        }
-    )
-
     context.startActivity(intent)
 }
 

@@ -133,16 +133,6 @@ class SettingsFragmentLauncher : PreferenceFragmentCompat() {
         )
         iconPack?.summary =
             IconPack.getSelectedIconPack(requireContext()).getLabel(requireContext())
-
-        val monochromeIcons = findPreference<androidx.preference.Preference>(
-            LauncherPreferences.theme().keys().monochromeIcons()
-        )
-        monochromeIcons?.isVisible = !LauncherPreferences.theme().colorTheme().forceMonochrome
-
-        val hidePausedApps = findPreference<androidx.preference.Preference>(
-            LauncherPreferences.apps().keys().hidePausedApps()
-        )
-        hidePausedApps?.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N
     }
 
     override fun onStart() {

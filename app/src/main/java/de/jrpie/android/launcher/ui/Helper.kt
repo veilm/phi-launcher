@@ -2,6 +2,7 @@ package de.jrpie.android.launcher.ui
 
 import android.app.Activity
 import android.content.Context
+import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.drawable.Drawable
 import android.view.View
@@ -12,7 +13,6 @@ import android.widget.ImageView
 import androidx.appcompat.widget.SearchView
 import androidx.recyclerview.widget.RecyclerView
 import de.jrpie.android.launcher.preferences.LauncherPreferences
-import de.jrpie.android.launcher.preferences.theme.ColorTheme
 import kotlin.math.absoluteValue
 
 // Taken from https://stackoverflow.com/questions/47293269
@@ -33,17 +33,19 @@ fun View.blink(
 }
 
 // Taken from: https://stackoverflow.com/a/30340794/12787264
-fun ImageView.transformMonochrome(grayscale: Boolean, theme: ColorTheme) {
+private val grayscaleMatrix = ColorMatrix().apply { setSaturation(0f) }
+
+fun ImageView.transformMonochrome(grayscale: Boolean) {
     this.colorFilter = if (grayscale) {
-        ColorMatrixColorFilter(theme.monochromeMatrix)
+        ColorMatrixColorFilter(grayscaleMatrix)
     } else {
         null
     }
 }
 
-fun Drawable.transformMonochrome(grayscale: Boolean, theme: ColorTheme) {
+fun Drawable.transformMonochrome(grayscale: Boolean) {
     this.colorFilter = if (grayscale) {
-        ColorMatrixColorFilter(theme.monochromeMatrix)
+        ColorMatrixColorFilter(grayscaleMatrix)
     } else {
         null
     }

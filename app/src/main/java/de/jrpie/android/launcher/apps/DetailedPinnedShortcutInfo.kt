@@ -18,16 +18,13 @@ import de.jrpie.android.launcher.getUserFromId
 class DetailedPinnedShortcutInfo(
     private val shortcutInfo: PinnedShortcutInfo,
     private val label: String,
-    private val icon: Drawable,
-    private val privateSpace: Boolean
+    private val icon: Drawable
 ) : AbstractDetailedAppInfo {
 
     constructor(context: Context, shortcut: ShortcutInfo) : this(
         PinnedShortcutInfo(shortcut),
         (shortcut.longLabel ?: shortcut.shortLabel).toString(),
-        loadBadgedIcon(context, shortcut),
-
-        shortcut.userHandle == getPrivateSpaceUser(context)
+        loadBadgedIcon(context, shortcut)
     )
 
     override fun getRawInfo(): AbstractAppInfo {
@@ -45,10 +42,6 @@ class DetailedPinnedShortcutInfo(
 
     override fun getUser(context: Context): UserHandle {
         return getUserFromId(shortcutInfo.user, context)
-    }
-
-    override fun isPrivate(): Boolean {
-        return privateSpace
     }
 
     override fun isRemovable(): Boolean {

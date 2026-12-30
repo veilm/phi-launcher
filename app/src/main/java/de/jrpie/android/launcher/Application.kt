@@ -17,7 +17,6 @@ import androidx.preference.PreferenceManager
 import de.jrpie.android.launcher.actions.TorchManager
 import de.jrpie.android.launcher.apps.AbstractAppInfo
 import de.jrpie.android.launcher.apps.AbstractDetailedAppInfo
-import de.jrpie.android.launcher.apps.isPrivateSpaceLocked
 import de.jrpie.android.launcher.backup.SettingsCopy
 import de.jrpie.android.launcher.icons.CustomIconPack
 import de.jrpie.android.launcher.icons.CustomIconPackHandle
@@ -36,7 +35,6 @@ import kotlin.system.exitProcess
 
 class Application : android.app.Application() {
     val apps = MutableLiveData<List<AbstractDetailedAppInfo>>()
-    val privateSpaceLocked = MutableLiveData<Boolean>()
     val onThemeChanged = MutableSharedFlow<Unit>(
         replay = 0,
         extraBufferCapacity = 1,
@@ -71,11 +69,11 @@ class Application : android.app.Application() {
         }
 
         override fun onPackagesSuspended(packageNames: Array<out String>?, user: UserHandle?) {
-            // TODO
+            loadApps()
         }
 
         override fun onPackagesUnsuspended(packageNames: Array<out String>?, user: UserHandle?) {
-            // TODO
+            loadApps()
         }
 
         override fun onPackagesUnavailable(p0: Array<out String>?, p1: UserHandle?, p2: Boolean) {
@@ -180,7 +178,6 @@ class Application : android.app.Application() {
     }
 
     fun loadApps() {
-        privateSpaceLocked.postValue(isPrivateSpaceLocked(this))
         iconPack = LauncherPreferences.theme().iconPack()?.getIconPack(this) ?: DefaultIconPack
         Log.w("Launcher", "using icon pack $iconPack")
         CoroutineScope(Dispatchers.Default).launch {

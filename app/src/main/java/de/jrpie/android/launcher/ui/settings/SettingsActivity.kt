@@ -7,6 +7,7 @@ import android.provider.Settings
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
+import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayoutMediator
 import de.jrpie.android.launcher.R
 import de.jrpie.android.launcher.databinding.SettingsBinding
@@ -43,7 +44,6 @@ class SettingsActivity : UIObjectActivity() {
                 // This ugly workaround causes a jump to the top of the list, but at least
                 // the text stays readable.
                 val i = Intent(this, SettingsActivity::class.java)
-                    .also { it.putExtra(EXTRA_TAB, 1) }
                 finish()
                 startActivity(i)
             } else
@@ -66,7 +66,12 @@ class SettingsActivity : UIObjectActivity() {
         val sectionsPagerAdapter = SettingsSectionsPagerAdapter(this)
         binding.settingsViewpager.apply {
             adapter = sectionsPagerAdapter
-            setCurrentItem(intent.getIntExtra(EXTRA_TAB, 0), false)
+            setCurrentItem(lastTab, false)
+            registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    lastTab = position
+                }
+            })
         }
         TabLayoutMediator(binding.settingsTabs, binding.settingsViewpager) { tab, position ->
             tab.text = sectionsPagerAdapter.getPageTitle(position)
@@ -95,7 +100,8 @@ class SettingsActivity : UIObjectActivity() {
     }
 
     companion object {
-        private const val EXTRA_TAB = "tab"
+        // the settings open on the tab that was used last
+        private var lastTab = 0
     }
 }
 

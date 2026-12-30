@@ -5,13 +5,12 @@ import android.os.Build
 import android.view.Window
 import android.view.WindowManager
 import de.jrpie.android.launcher.R
-import de.jrpie.android.launcher.preferences.LauncherPreferences
 
 @Suppress("unused")
-enum class Background(val id: Int, val dim: Boolean = false, val blur: Boolean = false) {
+enum class Background(val id: Int, val blur: Boolean = false) {
     TRANSPARENT(R.style.backgroundWallpaper),
-    DIM(R.style.backgroundWallpaper, dim = true),
-    BLUR(R.style.backgroundWallpaper, dim = true, blur = true),
+    DIM(R.style.backgroundDim),
+    BLUR(R.style.backgroundDim, blur = true),
     SOLID(R.style.backgroundSolid),
     ;
 
@@ -20,39 +19,17 @@ enum class Background(val id: Int, val dim: Boolean = false, val blur: Boolean =
     }
 
     fun applyToWindow(window: Window) {
-        val layoutParams: WindowManager.LayoutParams = window.attributes
-        // TODO: add a setting to change this?
-        var dimAmount = 0.7f
-        val dim = this.dim
-        var blur = this.blur
-
-        // replace blur by more intense dim on old devices
-        if (blur && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-            blur = false
-            dimAmount += 0.1f
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            return
         }
-
-        if (LauncherPreferences.theme().colorTheme() == ColorTheme.LIGHT) {
-            dimAmount = 0f
-        }
-
-        if (dim) {
-            layoutParams.dimAmount = dimAmount
-            window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+        val layoutParams = window.attributes
+        if (blur) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+            layoutParams.blurBehindRadius = 10
         } else {
-            window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+            layoutParams.blurBehindRadius = 0
         }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (blur) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
-                layoutParams.blurBehindRadius = 10
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
-                layoutParams.blurBehindRadius = 0
-            }
-        }
-
         window.attributes = layoutParams
     }
 }

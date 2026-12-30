@@ -79,7 +79,6 @@ class ListFragmentApps : Fragment(), UIObject {
                 appFilter = AppFilter(
                     requireContext(),
                     "",
-                    privateSpaceVisibility = listActivity.privateSpaceVisibility,
                     hiddenVisibility = listActivity.hiddenVisibility
                 ),
                 layout = LauncherPreferences.list().layout(),

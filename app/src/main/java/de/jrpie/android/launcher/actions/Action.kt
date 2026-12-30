@@ -90,6 +90,9 @@ sealed interface Action {
             context: Context,
             gesture: Gesture?
         ) {
+            if (action == null && gesture == Gesture.BACK) {
+                return // pressed out of habit, unlike the other gestures
+            }
             if (action != null && action.invoke(context)) {
                 if (context is Activity) {
                     val (animationIn, animationOut) =

@@ -91,8 +91,7 @@ class SettingsFragmentActionsRecycler : Fragment(), UIObject {
 class ActionsRecyclerAdapter(val activity: Activity) :
     RecyclerView.Adapter<ActionsRecyclerAdapter.ViewHolder>() {
 
-    private val colorTheme = LauncherPreferences.theme().colorTheme()
-    private val monochromeIcons = colorTheme.monochromeIcons()
+    private val monochromeIcons = LauncherPreferences.theme().monochromeIcons()
 
     private val gesturesList: ArrayList<Gesture> =
         Gesture.entries.filter(Gesture::isEnabled) as ArrayList<Gesture>
@@ -139,7 +138,7 @@ class ActionsRecyclerAdapter(val activity: Activity) :
         val description = gesture.getDescription(activity)
         viewHolder.descriptionTextView.text = description
 
-        viewHolder.img.transformMonochrome(monochromeIcons, colorTheme)
+        viewHolder.img.transformMonochrome(monochromeIcons)
 
         updateViewHolder(gesture, viewHolder)
         viewHolder.img.setOnClickListener { SelectActionActivity.selectAction(activity, gesture) }

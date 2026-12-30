@@ -35,9 +35,7 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                         @Preference(name = "hidden", type = Set.class, serializer = SetAbstractAppInfoPreferenceSerializer.class),
                         @Preference(name = "pinned_shortcuts", type = Set.class, serializer = SetPinnedShortcutInfoPreferenceSerializer.class),
                         @Preference(name = "custom_names", type = HashMap.class, serializer = MapAbstractAppInfoStringPreferenceSerializer.class),
-                        @Preference(name = "hide_bound_apps", type = boolean.class, defaultValue = "false"),
-                        @Preference(name = "hide_paused_apps", type = boolean.class, defaultValue = "false"),
-                        @Preference(name = "hide_private_space_apps", type = boolean.class, defaultValue = "false"),
+                        @Preference(name = "hide_bound_apps", type = boolean.class, defaultValue = "true"),
                 }),
                 @PreferenceGroup(name = "list", prefix = "settings_list_", suffix = "_key", value = {
                         @Preference(name = "layout", type = ListLayout.class, defaultValue = "DEFAULT"),
@@ -51,12 +49,12 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                 }),
                 @PreferenceGroup(name = "theme", prefix = "settings_theme_", suffix = "_key", value = {
                         @Preference(name = "wallpaper", type = void.class),
-                        @Preference(name = "color_theme", type = ColorTheme.class, defaultValue = "DEFAULT"),
+                        @Preference(name = "color_theme", type = ColorTheme.class, defaultValue = "DYNAMIC"),
                         @Preference(name = "background", type = Background.class, defaultValue = "DIM"),
                         @Preference(name = "font", type = Font.class, defaultValue = "SYSTEM_DEFAULT"),
                         @Preference(name = "text_shadow", type = boolean.class, defaultValue = "false"),
                         @Preference(name = "icon_pack", type = IconPackHandle.class, serializer = IconPackHandleSerializer.class),
-                        @Preference(name = "monochrome_icons", type = boolean.class, defaultValue = "false"),
+                        @Preference(name = "monochrome_icons", type = boolean.class, defaultValue = "true"),
                         @Preference(name = "animations", type = boolean.class, defaultValue = "true"),
                 }),
                 @PreferenceGroup(name = "clock", prefix = "settings_clock_", suffix = "_key", value = {
@@ -77,7 +75,7 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                 }),
                 @PreferenceGroup(name = "functionality", prefix = "settings_functionality_", suffix = "_key", value = {
                         @Preference(name = "search_auto_launch", type = boolean.class, defaultValue = "true"),
-                        @Preference(name = "search_web", type = boolean.class, description = "false"),
+                        @Preference(name = "search_web", type = boolean.class, defaultValue = "true"),
                         @Preference(name = "search_auto_open_keyboard", type = boolean.class, defaultValue = "true"),
                         @Preference(name = "search_auto_close_keyboard", type = boolean.class, defaultValue = "false"),
                 }),

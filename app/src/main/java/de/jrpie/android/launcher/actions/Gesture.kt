@@ -50,7 +50,7 @@ enum class Gesture(
         "action.back",
         R.string.settings_gesture_back,
         R.string.settings_gesture_description_back,
-        R.array.default_back
+        R.array.no_default
     ),
     LONG_CLICK(
         "action.long_click",
@@ -62,7 +62,7 @@ enum class Gesture(
         "action.double_click",
         R.string.settings_gesture_double_click,
         R.string.settings_gesture_description_double_click,
-        R.array.default_double_click, 0, 0
+        R.array.no_default, 0, 0
     ),
     SWIPE_UP(
         "action.up",
@@ -75,133 +75,133 @@ enum class Gesture(
         "action.up_left",
         R.string.settings_gesture_up_left_edge,
         R.string.settings_gesture_description_up_left_edge,
-        R.array.default_up_left,
+        R.array.no_default,
         R.anim.bottom_up
     ),
     SWIPE_UP_RIGHT_EDGE(
         "action.up_right",
         R.string.settings_gesture_up_right_edge,
         R.string.settings_gesture_description_up_right_edge,
-        R.array.default_up_right,
+        R.array.no_default,
         R.anim.bottom_up
     ),
     TAP_AND_SWIPE_UP(
         "action.tap_up",
         R.string.settings_gesture_tap_up,
         R.string.settings_gesture_description_tap_up,
-        R.array.default_up,
+        R.array.no_default,
         R.anim.bottom_up
     ),
     SWIPE_UP_DOUBLE(
         "action.double_up",
         R.string.settings_gesture_double_up,
         R.string.settings_gesture_description_double_up,
-        R.array.default_double_up,
+        R.array.no_default,
         R.anim.bottom_up
     ),
     SWIPE_DOWN(
         "action.down",
         R.string.settings_gesture_down,
         R.string.settings_gesture_description_down,
-        R.array.default_down,
+        R.array.no_default,
         R.anim.top_down
     ),
     SWIPE_DOWN_LEFT_EDGE(
         "action.down_left",
         R.string.settings_gesture_down_left_edge,
         R.string.settings_gesture_description_down_left_edge,
-        R.array.default_down_left,
+        R.array.no_default,
         R.anim.top_down
     ),
     SWIPE_DOWN_RIGHT_EDGE(
         "action.down_right",
         R.string.settings_gesture_down_right_edge,
         R.string.settings_gesture_description_down_right_edge,
-        R.array.default_down_right,
+        R.array.no_default,
         R.anim.top_down
     ),
     TAP_AND_SWIPE_DOWN(
         "action.tap_down",
         R.string.settings_gesture_tap_down,
         R.string.settings_gesture_description_tap_down,
-        R.array.default_down,
+        R.array.no_default,
         R.anim.bottom_up
     ),
     SWIPE_DOWN_DOUBLE(
         "action.double_down",
         R.string.settings_gesture_double_down,
         R.string.settings_gesture_description_double_down,
-        R.array.default_double_down,
+        R.array.no_default,
         R.anim.top_down
     ),
     SWIPE_LEFT(
         "action.left",
         R.string.settings_gesture_left,
         R.string.settings_gesture_description_left,
-        R.array.default_messengers,
+        R.array.no_default,
         R.anim.right_left
     ),
     SWIPE_LEFT_TOP_EDGE(
         "action.left_top",
         R.string.settings_gesture_left_top_edge,
         R.string.settings_gesture_description_left_top_edge,
-        R.array.default_messengers,
+        R.array.no_default,
         R.anim.right_left
     ),
     SWIPE_LEFT_BOTTOM_EDGE(
         "action.left_bottom",
         R.string.settings_gesture_left_bottom_edge,
         R.string.settings_gesture_description_left_bottom_edge,
-        R.array.default_messengers,
+        R.array.no_default,
         R.anim.right_left
     ),
     TAP_AND_SWIPE_LEFT(
         "action.tap_left",
         R.string.settings_gesture_tap_left,
         R.string.settings_gesture_description_tap_left,
-        R.array.default_messengers,
+        R.array.no_default,
         R.anim.right_left
     ),
     SWIPE_LEFT_DOUBLE(
         "action.double_left",
         R.string.settings_gesture_double_left,
         R.string.settings_gesture_description_double_left,
-        R.array.default_messengers,
+        R.array.no_default,
         R.anim.right_left
     ),
     SWIPE_RIGHT(
         "action.right",
         R.string.settings_gesture_right,
         R.string.settings_gesture_description_right,
-        R.array.default_right,
+        R.array.no_default,
         R.anim.left_right
     ),
     SWIPE_RIGHT_TOP_EDGE(
         "action.right_top",
         R.string.settings_gesture_right_top_edge,
         R.string.settings_gesture_description_right_top_edge,
-        R.array.default_right_top,
+        R.array.no_default,
         R.anim.left_right
     ),
     SWIPE_RIGHT_BOTTOM_EDGE(
         "action.right_bottom",
         R.string.settings_gesture_right_bottom_edge,
         R.string.settings_gesture_description_right_bottom_edge,
-        R.array.default_right_bottom,
+        R.array.no_default,
         R.anim.left_right
     ),
     TAP_AND_SWIPE_RIGHT(
         "action.tap_right",
         R.string.settings_gesture_tap_right,
         R.string.settings_gesture_description_tap_right,
-        R.array.default_right,
+        R.array.no_default,
         R.anim.left_right
     ),
     SWIPE_RIGHT_DOUBLE(
         "action.double_right",
         R.string.settings_gesture_double_right,
         R.string.settings_gesture_description_double_right,
-        R.array.default_double_right,
+        R.array.no_default,
         R.anim.left_right
     ),
     SWIPE_SLASH(

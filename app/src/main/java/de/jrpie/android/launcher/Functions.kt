@@ -30,8 +30,6 @@ import de.jrpie.android.launcher.apps.AppInfo
 import de.jrpie.android.launcher.apps.DetailedAppInfo
 import de.jrpie.android.launcher.apps.DetailedPinnedShortcutInfo
 import de.jrpie.android.launcher.apps.PinnedShortcutInfo
-import de.jrpie.android.launcher.apps.getPrivateSpaceUser
-import de.jrpie.android.launcher.apps.isPrivateSpaceSupported
 import de.jrpie.android.launcher.icons.IconPack
 import de.jrpie.android.launcher.preferences.LauncherPreferences
 import de.jrpie.android.launcher.ui.tutorial.TutorialActivity
@@ -163,29 +161,13 @@ fun getApps(
     val launcherApps = context.getSystemService(Service.LAUNCHER_APPS_SERVICE) as LauncherApps
     val userManager = context.getSystemService(Service.USER_SERVICE) as UserManager
 
-    val privateSpaceUser = getPrivateSpaceUser(context)
-
     // TODO: shortcuts - launcherApps.getShortcuts()
     val users = userManager.userProfiles
     for (user in users) {
-        // don't load apps from a user profile that has quiet mode enabled
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            if (userManager.isQuietModeEnabled(user)) {
-                // hide paused apps
-                if (LauncherPreferences.apps().hidePausedApps()) {
-                    continue
-                }
-                // hide apps from private space
-                if (isPrivateSpaceSupported() &&
-                    launcherApps.getLauncherUserInfo(user)?.userType == UserManager.USER_TYPE_PROFILE_PRIVATE
-                ) {
-                    continue
-                }
-            }
-        }
+        val paused = userManager.isQuietModeEnabled(user)
         try {
             launcherApps.getActivityList(null, user).forEach {
-                loadList.add(DetailedAppInfo(it, iconPack.loadBadgedIcon(context, AppInfo.fromLauncherActivityInfo(it)), it.user == privateSpaceUser))
+                loadList.add(DetailedAppInfo(it, iconPack.loadBadgedIcon(context, AppInfo.fromLauncherActivityInfo(it)), paused))
             }
         } catch (e: Exception) {
             // getActivityList seems to be broken on some Android distributions.
@@ -212,8 +194,7 @@ fun getApps(
             val detailedAppInfo = DetailedAppInfo(
                 app,
                 ri.loadLabel(packageManager),
-                iconPack.loadBadgedIcon(context,app),
-                false
+                iconPack.loadBadgedIcon(context,app)
             )
             loadList.add(detailedAppInfo)
         }

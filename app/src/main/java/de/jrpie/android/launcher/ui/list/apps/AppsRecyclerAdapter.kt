@@ -8,6 +8,7 @@ import android.graphics.Rect
 import android.graphics.drawable.DrawableWrapper
 import android.os.Build
 import android.view.LayoutInflater
+import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
@@ -41,6 +42,9 @@ import de.jrpie.android.launcher.ui.transformMonochrome
  * @param intention - why the list is displayed ("view", "pick")
  * @param forGesture - the action which an app is chosen for (when the intention is "pick")
  */
+// between "rename" and "hide" in menu_app.xml
+private const val SHORTCUTS_ORDER = 4
+
 @SuppressLint("NotifyDataSetChanged")
 class AppsRecyclerAdapter(
     val activity: Activity,
@@ -57,8 +61,7 @@ class AppsRecyclerAdapter(
     private val apps = (activity.applicationContext as Application).apps
     private val appsListDisplayed: MutableList<AbstractDetailedAppInfo> = mutableListOf()
     private val theme = LauncherPreferences.theme()
-    private val colorTheme = theme.colorTheme()
-    private val grayscale = colorTheme.monochromeIcons()
+    private val grayscale = theme.monochromeIcons()
 
     // temporarily disable auto launch
     var disableAutoLaunch: Boolean = false
@@ -93,7 +96,7 @@ class AppsRecyclerAdapter(
 
         val appIcon = appsListDisplayed[i].getIcon(activity)
 
-        viewHolder.img.transformMonochrome(grayscale, colorTheme)
+        viewHolder.img.transformMonochrome(grayscale)
         viewHolder.img.setImageDrawable(appIcon?.constantState?.newDrawable() ?: appIcon)
 
         if (layout.useBadgedText) {
@@ -102,7 +105,13 @@ class AppsRecyclerAdapter(
                 appsListDisplayed[i].getUser(activity)
             ).toString()
         }
-        viewHolder.textView.text = nameFormat.format(appLabel)
+        val name = nameFormat.format(appLabel)
+        viewHolder.textView.text =
+            if ((appsListDisplayed[i] as? DetailedAppInfo)?.paused == true) {
+                activity.getString(R.string.list_app_paused, name)
+            } else {
+                name
+            }
 
 
         // decide when to show the options popup menu about
@@ -172,13 +181,13 @@ class AppsRecyclerAdapter(
                 .forEach { shortcutInfo ->
                     val shortcutIcon =
                         launcherApps.getShortcutBadgedIconDrawable(shortcutInfo, 0)?.apply {
-                            transformMonochrome(grayscale, colorTheme)
+                            transformMonochrome(grayscale)
                         }
                     val fixedIcon = object : DrawableWrapper(shortcutIcon) {
                         override fun getIntrinsicWidth(): Int = iconSize
                         override fun getIntrinsicHeight(): Int = iconSize
                     }
-                    popup.menu.add(shortcutInfo.shortLabel).apply {
+                    popup.menu.add(Menu.NONE, Menu.NONE, SHORTCUTS_ORDER, shortcutInfo.shortLabel).apply {
                         icon = fixedIcon
                         setOnMenuItemClickListener {
                             if (!refuseIfBlocked(activity, shortcutInfo.`package`)) {

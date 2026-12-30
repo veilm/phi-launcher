@@ -18,15 +18,16 @@ class DetailedAppInfo(
     private val app: AppInfo,
     private val label: CharSequence,
     private val icon: Drawable?,
-    private val privateSpace: Boolean,
+    /** Android refuses to open it for now: its work profile or the app itself is paused. */
+    val paused: Boolean = false,
     private val removable: Boolean = true,
 ) : AbstractDetailedAppInfo {
 
-    constructor(activityInfo: LauncherActivityInfo, icon: Drawable?, private: Boolean) : this(
+    constructor(activityInfo: LauncherActivityInfo, icon: Drawable?, profilePaused: Boolean = false) : this(
         AppInfo.fromLauncherActivityInfo(activityInfo),
         activityInfo.label,
         icon,
-        private,
+        profilePaused || activityInfo.applicationInfo.flags.and(ApplicationInfo.FLAG_SUSPENDED) != 0,
         // App can be uninstalled iff it is not a system app
         activityInfo.applicationInfo.flags.and(ApplicationInfo.FLAG_SYSTEM) == 0
     )
@@ -48,10 +49,6 @@ class DetailedAppInfo(
         return getUserFromId(app.user, context)
     }
 
-    override fun isPrivate(): Boolean {
-        return privateSpace
-    }
-
     override fun isRemovable(): Boolean {
         return removable
     }
@@ -65,8 +62,7 @@ class DetailedAppInfo(
         fun fromAppInfo(appInfo: AppInfo, context: Context): DetailedAppInfo? {
             return appInfo.getLauncherActivityInfo(context)?.let {
                 DetailedAppInfo(it,
-                    (context.applicationContext as? Application)?.iconPack?.loadIcon(context, appInfo),
-                    it.user == getPrivateSpaceUser(context))
+                    (context.applicationContext as? Application)?.iconPack?.loadIcon(context, appInfo))
             }
         }
     }
