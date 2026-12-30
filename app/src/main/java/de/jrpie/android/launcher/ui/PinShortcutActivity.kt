@@ -67,14 +67,6 @@ class PinShortcutActivity : UIObjectActivity() {
             return
         }
 
-        if (request.requestType == PinItemRequest.REQUEST_TYPE_APPWIDGET) {
-            // TODO handle app widgets
-            Log.w("Launcher", "widgets currently unsupported")
-            request.getAppWidgetProviderInfo(this)
-            finish()
-            return
-        }
-
         if (request.requestType != PinItemRequest.REQUEST_TYPE_SHORTCUT) {
             Log.w("Launcher", "unsupported request")
             finish()

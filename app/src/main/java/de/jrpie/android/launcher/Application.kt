@@ -1,7 +1,5 @@
 package de.jrpie.android.launcher
 
-import android.appwidget.AppWidgetHost
-import android.appwidget.AppWidgetManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -20,13 +18,13 @@ import de.jrpie.android.launcher.actions.TorchManager
 import de.jrpie.android.launcher.apps.AbstractAppInfo
 import de.jrpie.android.launcher.apps.AbstractDetailedAppInfo
 import de.jrpie.android.launcher.apps.isPrivateSpaceLocked
+import de.jrpie.android.launcher.backup.SettingsCopy
 import de.jrpie.android.launcher.icons.CustomIconPack
 import de.jrpie.android.launcher.icons.CustomIconPackHandle
 import de.jrpie.android.launcher.icons.DefaultIconPack
 import de.jrpie.android.launcher.icons.IconPack
 import de.jrpie.android.launcher.icons.loadIconPacks
 import de.jrpie.android.launcher.preferences.LauncherPreferences
-import de.jrpie.android.launcher.preferences.migratePreferencesToNewVersion
 import de.jrpie.android.launcher.preferences.resetPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -34,9 +32,6 @@ import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import kotlin.system.exitProcess
-
-
-const val APP_WIDGET_HOST_ID = 42
 
 
 class Application : android.app.Application() {
@@ -48,8 +43,6 @@ class Application : android.app.Application() {
         onBufferOverflow = BufferOverflow.DROP_OLDEST
     )
     var iconPack: IconPack = DefaultIconPack
-    lateinit var appWidgetHost: AppWidgetHost
-    lateinit var appWidgetManager: AppWidgetManager
 
     private val profileAvailabilityBroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -107,6 +100,7 @@ class Application : android.app.Application() {
     }
 
     var torchManager: TorchManager? = null
+    private lateinit var settingsCopy: SettingsCopy // Android only keeps a weak reference
     private var customAppNames: HashMap<AbstractAppInfo, String>? = null
     private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, pref ->
         if (pref == getString(R.string.settings_apps_custom_names_key)) {
@@ -135,15 +129,9 @@ class Application : android.app.Application() {
             torchManager = TorchManager(this)
         }
 
-        appWidgetHost = AppWidgetHost(this.applicationContext, APP_WIDGET_HOST_ID)
-        appWidgetManager = AppWidgetManager.getInstance(this.applicationContext)
-
 
         val preferences = PreferenceManager.getDefaultSharedPreferences(this)
         LauncherPreferences.init(preferences, this.resources)
-
-        // Try to restore old preferences
-        migratePreferencesToNewVersion(this)
 
         // First time opening the app: set defaults
         // The tutorial is started from HomeActivity#onStart, as starting it here is blocked by android
@@ -154,6 +142,11 @@ class Application : android.app.Application() {
 
         LauncherPreferences.getSharedPreferences()
             .registerOnSharedPreferenceChangeListener(listener)
+        settingsCopy = SettingsCopy(this).also {
+            it.write()
+            LauncherPreferences.getSharedPreferences()
+                .registerOnSharedPreferenceChangeListener(it)
+        }
 
 
         val launcherApps = getSystemService(LAUNCHER_APPS_SERVICE) as LauncherApps

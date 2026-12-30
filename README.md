@@ -1,3 +1,26 @@
+# φLauncher
+
+This is a fork of [μLauncher](https://github.com/jrpie/launcher) 0.2.13. Changes in this fork:
+
+- Blocking apps, so that the launcher won't open them for some time. Long-press an app in the list and choose `Block…`:
+	- for a while, e.g. 4 hours
+	- at certain hours, on the days you choose, e.g. every day from 23:00 to 7:00
+	- until those hours next end, e.g. at 20:00, blocked until 7:00
+	- notifications still arrive, and there is no "open anyway" button. A notification or Android's own app settings can still open the app
+- Settings can be exported to a file and imported again
+	- there is also always a current copy for ADB: `adb pull /sdcard/Android/data/net.crease.launcher/files/settings.json`
+- Removed: widgets (the clock is a fixed part of the home screen), favorites, music actions, translations, and reading the settings of old μLauncher versions
+- Default fonts: the system's, with serif monospace for the clock
+- Its own app ID (`net.crease.launcher`), so it can be installed next to μLauncher
+
+`docs/` is still μLauncher's documentation.
+
+`./build.sh` builds and signs it. It expects a sandbox command and a signing key on the author's machine; `./gradlew assembleDefaultRelease` works anywhere.
+
+The original README is below.
+
+---
+
 <!-- Shields from shields.io -->
 [![][shield-release]][latest-release]
 [![Android CI](https://github.com/jrpie/Launcher/actions/workflows/android.yml/badge.svg)](https://github.com/jrpie/Launcher/actions/workflows/android.yml)

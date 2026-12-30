@@ -22,20 +22,6 @@
         tools:ignore="UnusedAttribute">
 
         <activity
-            android:name=".ui.widgets.manage.ManageWidgetPanelsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.widgets.WidgetPanelActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.widgets.manage.ManageWidgetsActivity"
-            android:configChanges="orientation|screenSize"
-            android:exported="false"
-            android:theme="@style/launcherHomeTheme" />
-        <activity
-            android:name=".ui.widgets.manage.SelectWidgetActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.PinShortcutActivity"
             android:autoRemoveFromRecents="true"
             android:excludeFromRecents="true"
@@ -43,8 +29,6 @@
             <intent-filter>
                 <action android:name="android.content.pm.action.CONFIRM_PIN_SHORTCUT" />
 
-                <!-- TODO: also allow to bind widgets this way -->
-                <!--<action android:name="android.content.pm.action.CONFIRM_PIN_APPWIDGET" />-->
             </intent-filter>
         </activity>
         <activity

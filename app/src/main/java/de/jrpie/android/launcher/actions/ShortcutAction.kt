@@ -11,6 +11,7 @@ import android.widget.Toast
 import de.jrpie.android.launcher.R
 import de.jrpie.android.launcher.apps.DetailedPinnedShortcutInfo
 import de.jrpie.android.launcher.apps.PinnedShortcutInfo
+import de.jrpie.android.launcher.limits.refuseIfBlocked
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -26,6 +27,9 @@ class ShortcutAction(val shortcut: PinnedShortcutInfo) : Action {
         }
         try {
             shortcut.getShortcutInfo(context)?.let {
+                if (refuseIfBlocked(context, it.`package`)) {
+                    return true
+                }
                 launcherApps.startShortcut(it, rect, null)
             }
             // TODO: handle null

@@ -26,7 +26,7 @@
             android:title="@string/settings_theme_font"
             android:entryValues="@array/settings_theme_font_values"
             android:entries="@array/settings_theme_font_items"
-            android:defaultValue="HACK"
+            android:defaultValue="SYSTEM_DEFAULT"
             app:useSimpleSummaryProvider="true" />
 
         <SwitchPreference
@@ -64,7 +64,7 @@
             android:title="@string/settings_theme_font"
             android:entryValues="@array/settings_theme_font_values"
             android:entries="@array/settings_theme_font_items"
-            android:defaultValue="HACK"
+            android:defaultValue="SERIF_MONOSPACE"
             app:useSimpleSummaryProvider="true" />
         <de.jrpie.android.launcher.preferences.ColorPreference
             android:key="@string/settings_clock_color_key"
@@ -163,6 +163,11 @@
             android:key="@string/settings_apps_hidden_key"
             android:title="@string/settings_apps_hidden" />
 
+        <Preference
+            android:key="@string/settings_blocked_apps_key"
+            android:title="@string/settings_blocked_apps"
+            android:summary="@string/settings_blocked_apps_summary" />
+
         <SwitchPreference
             android:key="@string/settings_apps_hide_bound_apps_key"
             android:title="@string/settings_apps_hide_bound_apps"
@@ -201,16 +206,6 @@
 
     </PreferenceCategory>
     <PreferenceCategory
-        android:title="@string/settings_launcher_section_widgets"
-        app:allowDividerAbove="false">
-        <Preference
-            android:key="@string/settings_widgets_widgets_key"
-            android:title="@string/settings_widgets_widgets" />
-        <Preference
-            android:key="@string/settings_widgets_custom_panels_key"
-            android:title="@string/settings_widgets_custom_panels" />
-    </PreferenceCategory>
-    <PreferenceCategory
         android:title="@string/settings_launcher_section_display"
         app:allowDividerAbove="false">
         <SwitchPreference
@@ -231,6 +226,18 @@
             android:title="@string/settings_display_hide_navigation_bar" />
 
 
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/settings_section_backup"
+        app:allowDividerAbove="false">
+        <Preference
+            android:key="@string/settings_export_key"
+            android:title="@string/settings_export" />
+        <Preference
+            android:key="@string/settings_import_key"
+            android:title="@string/settings_import"
+            android:summary="@string/settings_import_summary" />
     </PreferenceCategory>
 
 </PreferenceScreen>

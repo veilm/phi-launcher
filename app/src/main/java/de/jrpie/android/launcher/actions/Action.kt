@@ -18,7 +18,7 @@ import kotlinx.serialization.json.Json
 
 /**
  * Represents an action that can be bound to a [Gesture].
- * There are four types of actions: [AppAction], [ShortcutAction], [LauncherAction] and [WidgetPanelAction]
+ * There are three types of actions: [AppAction], [ShortcutAction] and [LauncherAction]
  */
 @Serializable
 sealed interface Action {
@@ -31,7 +31,7 @@ sealed interface Action {
         onSuccess(this)
     }
 
-    // Can the action be used to reach µLauncher settings?
+    // Can the action be used to reach φLauncher settings?
     fun canReachSettings(): Boolean
 
 

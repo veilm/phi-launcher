@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">μLauncher</string>
+    <string name="app_name" translatable="false">φLauncher</string>
     <!--
       -
       - Settings
@@ -9,9 +9,6 @@
     <string name="settings_internal_started_key" translatable="false">internal.started_before</string>
     <string name="settings_internal_started_time_key" translatable="false">internal.first_startup</string>
     <string name="settings_internal_version_code_key" translatable="false">internal.version_code</string>
-    <string name="settings_widgets_widgets_key" translatable="false">widgets.widgets</string>
-    <string name="settings_widgets_custom_panels_key" translatable="false">widgets.custom_panels</string>
-    <string name="settings_apps_favorites_key" translatable="false">apps.favorites</string>
     <string name="settings_apps_hidden_key" translatable="false">apps.hidden</string>
     <string name="settings_apps_pinned_shortcuts_key" translatable="false">apps.pinned_shortcuts</string>
     <string name="settings_apps_custom_names_key" translatable="false">apps.custom_names</string>
@@ -182,23 +179,16 @@
       - URLs
       -
     -->
-    <string name="settings_meta_link_github" translatable="false">https://github.com/jrpie/Launcher</string>
+    <string name="settings_meta_link_github" translatable="false">https://github.com/veilm/phi-launcher</string>
     <string name="settings_meta_link_docs" translatable="false">https://launcher.jrpie.de/</string>
-    <string name="settings_meta_report_bug_link" translatable="false">https://github.com/jrpie/Launcher/issues/new?template=bug_report.yaml</string>
-    <string name="settings_meta_report_bug_mail" translatable="false">android-launcher-crash@jrpie.de</string>
-    <string name="settings_meta_report_vulnerability_link" translatable="false">https://github.com/jrpie/Launcher/security/policy</string>
-    <string name="settings_meta_fork_contact_url" translatable="false">https://s.jrpie.de/contact</string>
-    <string name="settings_meta_privacy_url" translatable="false">https://s.jrpie.de/android-legal</string>
-    <string name="settings_meta_contact_url" translatable="false">https://www.finnmglas.com/contact/</string>
-    <string name="settings_meta_chat_url" translatable="false">https://s.jrpie.de/launcher-chat</string>
-    <string name="settings_meta_donate_url" translatable="false">https://s.jrpie.de/launcher-donate</string>
+    <string name="settings_meta_report_bug_link" translatable="false">https://github.com/veilm/phi-launcher/issues</string>
+    <string name="settings_meta_report_vulnerability_link" translatable="false">https://github.com/veilm/phi-launcher/issues</string>
 
     <!--
       -
       - Tutorial
       -
       -->
-    <string name="swipe" translatable="false"><![CDATA[>>>>>>]]></string>
 
 
     <!-- Legal -->

@@ -34,17 +34,17 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "de.jrpie.android.launcher"
-        minSdk = 21
+        applicationId = "net.crease.launcher"
+        minSdk = 26
         targetSdk = 36
-        versionCode = 58
-        versionName = "0.2.13"
+        versionCode = 100
+        versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     androidResources {
-        generateLocaleConfig = true
+        localeFilters += "en"
     }
 
     testOptions {

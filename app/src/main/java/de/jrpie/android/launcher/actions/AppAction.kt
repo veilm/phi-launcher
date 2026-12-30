@@ -16,6 +16,7 @@ import de.jrpie.android.launcher.apps.AppInfo
 import de.jrpie.android.launcher.apps.DetailedAppInfo
 import de.jrpie.android.launcher.apps.hidePrivateSpaceWhenLocked
 import de.jrpie.android.launcher.apps.isPrivateSpaceLocked
+import de.jrpie.android.launcher.limits.refuseIfBlocked
 import de.jrpie.android.launcher.ui.list.apps.openSettings
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -26,6 +27,9 @@ class AppAction(val app: AppInfo) : Action {
 
     override fun invoke(context: Context, rect: Rect?): Boolean {
         val packageName = app.packageName
+        if (refuseIfBlocked(context, packageName)) {
+            return true
+        }
         if (app.user != INVALID_USER) {
             val launcherApps =
                 context.getSystemService(Service.LAUNCHER_APPS_SERVICE) as LauncherApps

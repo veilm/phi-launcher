@@ -7,8 +7,6 @@ import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.media.AudioManager
 import android.os.Build
-import android.os.SystemClock
-import android.view.KeyEvent
 import android.widget.Toast
 import androidx.appcompat.content.res.AppCompatResources
 import de.jrpie.android.launcher.Application
@@ -58,13 +56,6 @@ enum class LauncherAction(
         ::openAppsList,
         true
     ),
-    CHOOSE_FROM_FAVORITES(
-        "choose_from_favorites",
-        R.string.list_other_list_favorites,
-        R.drawable.baseline_favorite_24,
-        { context -> openAppsList(context, favorite = true) },
-        true
-    ),
     CHOOSE_FROM_PRIVATE_SPACE(
         "choose_from_private_space",
         R.string.list_other_list_private_space,
@@ -98,24 +89,6 @@ enum class LauncherAction(
         R.string.list_other_volume_adjust,
         R.drawable.baseline_volume_adjust_24,
         { context -> audioVolumeAdjust(context, AudioManager.ADJUST_SAME) }
-    ),
-    TRACK_PLAY_PAUSE(
-        "play_pause_track",
-        R.string.list_other_track_play_pause,
-        R.drawable.baseline_play_arrow_24,
-        { context -> audioManagerPressKey(context, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) }
-    ),
-    TRACK_NEXT(
-        "next_track",
-        R.string.list_other_track_next,
-        R.drawable.baseline_skip_next_24,
-        { context -> audioManagerPressKey(context, KeyEvent.KEYCODE_MEDIA_NEXT) }
-    ),
-    TRACK_PREV(
-        "previous_track",
-        R.string.list_other_track_previous,
-        R.drawable.baseline_skip_previous_24,
-        { context -> audioManagerPressKey(context, KeyEvent.KEYCODE_MEDIA_PREVIOUS) }
     ),
     EXPAND_NOTIFICATIONS_PANEL(
         "expand_notifications_panel",
@@ -207,18 +180,6 @@ private fun openDefaultAssistant(context: Context) {
     }
 }
 
-/* Media player actions */
-private fun audioManagerPressKey(context: Context, key: Int) {
-    val mAudioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-    val eventTime: Long = SystemClock.uptimeMillis()
-    val downEvent =
-        KeyEvent(eventTime, eventTime, KeyEvent.ACTION_DOWN, key, 0)
-    mAudioManager.dispatchMediaKeyEvent(downEvent)
-    val upEvent = KeyEvent(eventTime, eventTime, KeyEvent.ACTION_UP, key, 0)
-    mAudioManager.dispatchMediaKeyEvent(upEvent)
-
-}
-
 private fun audioVolumeAdjust(context: Context, direction: Int) {
     val audioManager =
         context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -229,8 +190,6 @@ private fun audioVolumeAdjust(context: Context, direction: Int) {
         AudioManager.FLAG_SHOW_UI
     )
 }
-
-/* End media player actions */
 
 private fun toggleTorch(context: Context) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
@@ -295,19 +254,10 @@ private fun openSettings(context: Context) {
 
 fun openAppsList(
     context: Context,
-    favorite: Boolean = false,
     hidden: Boolean = false,
     private: Boolean = false
 ) {
     val intent = Intent(context, AppListActivity::class.java)
-    intent.putExtra(
-        AbstractListActivity.KEY_FAVORITES_VISIBILITY,
-        if (favorite) {
-            AppFilter.Companion.AppSetVisibility.EXCLUSIVE
-        } else {
-            AppFilter.Companion.AppSetVisibility.VISIBLE
-        }
-    )
     intent.putExtra(
         AbstractListActivity.KEY_HIDDEN_VISIBILITY,
         if (hidden) {

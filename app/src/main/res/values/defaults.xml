@@ -15,9 +15,8 @@
         <item>{\"type\": \"action:launcher\", \"value\": \"choose\"}</item> <!-- All Apps -->
     </string-array>
 
-    <!-- Swipe up (left edge) - Favorite Apps -->
+    <!-- Swipe up (left edge) -->
     <string-array name="default_up_left">
-        <item>{\"type\": \"action:launcher\", \"value\": \"choose_from_favorites\"}</item>
     </string-array>
 
     <!-- Swipe up (right edge) - Maps -->

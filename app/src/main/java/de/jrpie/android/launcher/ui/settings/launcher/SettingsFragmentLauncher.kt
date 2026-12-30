@@ -6,10 +6,13 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -18,15 +21,17 @@ import de.jrpie.android.launcher.Application
 import de.jrpie.android.launcher.R
 import de.jrpie.android.launcher.actions.lock.LockMethod
 import de.jrpie.android.launcher.actions.openAppsList
+import de.jrpie.android.launcher.backup.exportSettings
+import de.jrpie.android.launcher.backup.importSettings
 import de.jrpie.android.launcher.icons.CustomIconPackHandle
 import de.jrpie.android.launcher.icons.IconPack
 import de.jrpie.android.launcher.icons.IconPackHandle
 import de.jrpie.android.launcher.icons.loadIconPacks
+import de.jrpie.android.launcher.limits.showBlockList
 import de.jrpie.android.launcher.preferences.LauncherPreferences
 import de.jrpie.android.launcher.preferences.theme.ColorTheme
 import de.jrpie.android.launcher.setDefaultHomeScreen
-import de.jrpie.android.launcher.ui.widgets.manage.ManageWidgetPanelsActivity
-import de.jrpie.android.launcher.ui.widgets.manage.ManageWidgetsActivity
+import kotlin.system.exitProcess
 
 
 /**
@@ -70,6 +75,38 @@ class SettingsFragmentLauncher : PreferenceFragmentCompat() {
         }
     }
 
+
+    private val exportFile =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            uri ?: return@registerForActivityResult
+            val message = try {
+                requireContext().contentResolver.openOutputStream(uri, "wt")!!
+                    .use { it.write(exportSettings().toByteArray()) }
+                R.string.settings_exported
+            } catch (e: Exception) {
+                Log.w("Launcher", "Couldn't export the settings", e)
+                R.string.settings_export_failed
+            }
+            Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+        }
+
+    private val importFile =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            uri ?: return@registerForActivityResult
+            try {
+                importSettings(
+                    requireContext().contentResolver.openInputStream(uri)!!
+                        .use { it.readBytes().decodeToString() }
+                )
+            } catch (e: Exception) {
+                Log.w("Launcher", "Couldn't import the settings", e)
+                Toast.makeText(requireContext(), R.string.settings_import_failed, Toast.LENGTH_LONG)
+                    .show()
+                return@registerForActivityResult
+            }
+            // Android starts the home app again
+            exitProcess(0)
+        }
 
     private var sharedPreferencesListener =
         SharedPreferences.OnSharedPreferenceChangeListener { _, prefKey ->
@@ -166,29 +203,29 @@ class SettingsFragmentLauncher : PreferenceFragmentCompat() {
         }
 
 
-        val manageWidgets = findPreference<androidx.preference.Preference>(
-            LauncherPreferences.widgets().keys().widgets()
-        )
-        manageWidgets?.setOnPreferenceClickListener {
-            startActivity(Intent(requireActivity(), ManageWidgetsActivity::class.java))
-            true
-        }
-
-        val manageWidgetPanels = findPreference<androidx.preference.Preference>(
-            LauncherPreferences.widgets().keys().customPanels()
-        )
-        manageWidgetPanels?.setOnPreferenceClickListener {
-            startActivity(Intent(requireActivity(), ManageWidgetPanelsActivity::class.java))
-            true
-        }
-
         val hiddenApps = findPreference<androidx.preference.Preference>(
             LauncherPreferences.apps().keys().hidden()
         )
         hiddenApps?.setOnPreferenceClickListener {
-            openAppsList(requireContext(), favorite = false, hidden = true)
+            openAppsList(requireContext(), hidden = true)
             true
         }
+
+        findPreference<Preference>(getString(R.string.settings_blocked_apps_key))
+            ?.setOnPreferenceClickListener {
+                showBlockList(requireContext())
+                true
+            }
+        findPreference<Preference>(getString(R.string.settings_export_key))
+            ?.setOnPreferenceClickListener {
+                exportFile.launch("launcher-settings.json")
+                true
+            }
+        findPreference<Preference>(getString(R.string.settings_import_key))
+            ?.setOnPreferenceClickListener {
+                importFile.launch(arrayOf("*/*"))
+                true
+            }
 
         val lockMethod = findPreference<androidx.preference.Preference>(
             LauncherPreferences.actions().keys().lockMethod()

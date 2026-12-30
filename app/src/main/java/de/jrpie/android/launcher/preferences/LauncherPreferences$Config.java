@@ -12,8 +12,6 @@ import de.jrpie.android.launcher.preferences.serialization.IconPackHandleSeriali
 import de.jrpie.android.launcher.preferences.serialization.MapAbstractAppInfoStringPreferenceSerializer;
 import de.jrpie.android.launcher.preferences.serialization.SetAbstractAppInfoPreferenceSerializer;
 import de.jrpie.android.launcher.preferences.serialization.SetPinnedShortcutInfoPreferenceSerializer;
-import de.jrpie.android.launcher.preferences.serialization.SetWidgetPanelSerializer;
-import de.jrpie.android.launcher.preferences.serialization.SetWidgetSerializer;
 import de.jrpie.android.launcher.preferences.theme.Background;
 import de.jrpie.android.launcher.preferences.theme.ColorTheme;
 import de.jrpie.android.launcher.preferences.theme.Font;
@@ -34,7 +32,6 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                         @Preference(name = "version_code", type = int.class, defaultValue = "-1"),
                 }),
                 @PreferenceGroup(name = "apps", prefix = "settings_apps_", suffix = "_key", value = {
-                        @Preference(name = "favorites", type = Set.class, serializer = SetAbstractAppInfoPreferenceSerializer.class),
                         @Preference(name = "hidden", type = Set.class, serializer = SetAbstractAppInfoPreferenceSerializer.class),
                         @Preference(name = "pinned_shortcuts", type = Set.class, serializer = SetPinnedShortcutInfoPreferenceSerializer.class),
                         @Preference(name = "custom_names", type = HashMap.class, serializer = MapAbstractAppInfoStringPreferenceSerializer.class),
@@ -56,14 +53,14 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                         @Preference(name = "wallpaper", type = void.class),
                         @Preference(name = "color_theme", type = ColorTheme.class, defaultValue = "DEFAULT"),
                         @Preference(name = "background", type = Background.class, defaultValue = "DIM"),
-                        @Preference(name = "font", type = Font.class, defaultValue = "HACK"),
+                        @Preference(name = "font", type = Font.class, defaultValue = "SYSTEM_DEFAULT"),
                         @Preference(name = "text_shadow", type = boolean.class, defaultValue = "false"),
                         @Preference(name = "icon_pack", type = IconPackHandle.class, serializer = IconPackHandleSerializer.class),
                         @Preference(name = "monochrome_icons", type = boolean.class, defaultValue = "false"),
                         @Preference(name = "animations", type = boolean.class, defaultValue = "true"),
                 }),
                 @PreferenceGroup(name = "clock", prefix = "settings_clock_", suffix = "_key", value = {
-                        @Preference(name = "font", type = Font.class, defaultValue = "HACK"),
+                        @Preference(name = "font", type = Font.class, defaultValue = "SERIF_MONOSPACE"),
                         @Preference(name = "color", type = int.class, defaultValue = "0xffffffff"),
                         @Preference(name = "date_visible", type = boolean.class, defaultValue = "true"),
                         @Preference(name = "time_visible", type = boolean.class, defaultValue = "true"),
@@ -92,10 +89,6 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                 }),
                 @PreferenceGroup(name = "actions", prefix = "settings_actions_", suffix = "_key", value = {
                         @Preference(name = "lock_method", type = LockMethod.class, defaultValue = "DEVICE_ADMIN"),
-                }),
-                @PreferenceGroup(name = "widgets", prefix = "settings_widgets_", suffix = "_key", value = {
-                        @Preference(name = "widgets", type = Set.class, serializer = SetWidgetSerializer.class),
-                        @Preference(name = "custom_panels", type = Set.class, serializer = SetWidgetPanelSerializer.class)
                 }),
         })
 public final class LauncherPreferences$Config {

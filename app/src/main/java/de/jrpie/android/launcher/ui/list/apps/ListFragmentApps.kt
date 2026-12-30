@@ -50,9 +50,6 @@ class ListFragmentApps : Fragment(), UIObject {
         super<UIObject>.onStart()
         LauncherPreferences.getSharedPreferences()
             .registerOnSharedPreferenceChangeListener(sharedPreferencesListener)
-
-        binding.listAppsCheckBoxFavorites.isChecked =
-            ((activity as? AppListActivity)?.favoritesVisibility == AppFilter.Companion.AppSetVisibility.EXCLUSIVE)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -82,7 +79,6 @@ class ListFragmentApps : Fragment(), UIObject {
                 appFilter = AppFilter(
                     requireContext(),
                     "",
-                    favoritesVisibility = listActivity.favoritesVisibility,
                     privateSpaceVisibility = listActivity.privateSpaceVisibility,
                     hiddenVisibility = listActivity.hiddenVisibility
                 ),
@@ -150,17 +146,6 @@ class ListFragmentApps : Fragment(), UIObject {
                 return false
             }
         })
-
-        binding.listAppsCheckBoxFavorites.setOnClickListener {
-            listActivity.favoritesVisibility =
-                if (binding.listAppsCheckBoxFavorites.isChecked) {
-                    AppFilter.Companion.AppSetVisibility.EXCLUSIVE
-                } else {
-                    AppFilter.Companion.AppSetVisibility.VISIBLE
-                }
-            appsRecyclerAdapter.setFavoritesVisibility(listActivity.favoritesVisibility)
-            (activity as? AppListActivity)?.updateTitle()
-        }
 
         applyKeyboardSettings(requireActivity(), binding.listAppsRview, binding.listAppsSearchview,
         listActivity.intention == AbstractListActivity.Companion.Intention.VIEW)

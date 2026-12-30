@@ -62,7 +62,7 @@ fun setDefaultHomeScreen(context: Context, checkDefault: Boolean = false) {
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
         && context is Activity
-        && checkDefault // using role manager only works when µLauncher is not already the default.
+        && checkDefault // using role manager only works when φLauncher is not already the default.
     ) {
         val roleManager = context.getSystemService(RoleManager::class.java)
         try {
@@ -295,7 +295,7 @@ fun getAllShortcuts(context: Context): List<DetailedPinnedShortcutInfo> {
 // used for the bug report button
 fun getDeviceInfo(): String {
     return """
-        µLauncher version: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})
+        φLauncher version: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})
         Commit ${BuildConfig.GIT_COMMIT.take(8)}
         Android version: ${Build.VERSION.RELEASE} (sdk ${Build.VERSION.SDK_INT})
         Model: ${Build.MODEL}

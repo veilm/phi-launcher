@@ -25,6 +25,8 @@ import de.jrpie.android.launcher.apps.AppFilter
 import de.jrpie.android.launcher.apps.AppInfo
 import de.jrpie.android.launcher.apps.DetailedAppInfo
 import de.jrpie.android.launcher.getAppShortcuts
+import de.jrpie.android.launcher.limits.refuseIfBlocked
+import de.jrpie.android.launcher.limits.showBlockDialog
 import de.jrpie.android.launcher.preferences.LauncherPreferences
 import de.jrpie.android.launcher.preferences.list.AppNameFormat
 import de.jrpie.android.launcher.preferences.list.ListLayout
@@ -150,6 +152,7 @@ class AppsRecyclerAdapter(
 
         if (appInfo !is DetailedAppInfo) {
             popup.menu.findItem(R.id.app_menu_info).isVisible = false
+            popup.menu.findItem(R.id.app_menu_block).isVisible = false
         }
 
         if (LauncherPreferences.apps().hidden()?.contains(appInfo.getRawInfo()) == true) {
@@ -160,13 +163,6 @@ class AppsRecyclerAdapter(
 
         }
 
-        if (LauncherPreferences.apps().favorites()?.contains(appInfo.getRawInfo()) == true) {
-            popup.menu.findItem(R.id.app_menu_favorite).apply {
-                setTitle(R.string.list_app_favorite_remove)
-                setIcon(R.drawable.baseline_favorite_24)
-            }
-        }
-
         // shortcuts
         if (appInfo is DetailedAppInfo && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             val iconSize = (24 * activity.resources.displayMetrics.density).toInt()
@@ -175,7 +171,7 @@ class AppsRecyclerAdapter(
             getAppShortcuts(appInfo.getRawInfo(), activity)
                 .forEach { shortcutInfo ->
                     val shortcutIcon =
-                        launcherApps.getShortcutBadgedIconDrawable(shortcutInfo, 0).apply {
+                        launcherApps.getShortcutBadgedIconDrawable(shortcutInfo, 0)?.apply {
                             transformMonochrome(grayscale, colorTheme)
                         }
                     val fixedIcon = object : DrawableWrapper(shortcutIcon) {
@@ -185,7 +181,9 @@ class AppsRecyclerAdapter(
                     popup.menu.add(shortcutInfo.shortLabel).apply {
                         icon = fixedIcon
                         setOnMenuItemClickListener {
-                            launcherApps.startShortcut(shortcutInfo, null, null)
+                            if (!refuseIfBlocked(activity, shortcutInfo.`package`)) {
+                                launcherApps.startShortcut(shortcutInfo, null, null)
+                            }
                             true
                         }
                     }
@@ -202,8 +200,9 @@ class AppsRecyclerAdapter(
                     (appInfo.getRawInfo() as? AppInfo)?.openSettings(activity); true
                 }
 
-                R.id.app_menu_favorite -> {
-                    appInfo.getRawInfo().toggleFavorite(); true
+                R.id.app_menu_block -> {
+                    (appInfo.getRawInfo() as? AppInfo)
+                        ?.let { app -> showBlockDialog(activity, app.packageName) }; true
                 }
 
                 R.id.app_menu_hidden -> {
@@ -279,8 +278,4 @@ class AppsRecyclerAdapter(
 
     }
 
-    fun setFavoritesVisibility(v: AppFilter.Companion.AppSetVisibility) {
-        appFilter.favoritesVisibility = v
-        updateAppsList()
-    }
 }
