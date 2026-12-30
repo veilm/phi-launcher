@@ -3,14 +3,12 @@ package de.jrpie.android.launcher.ui.list.apps
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.SharedPreferences
-import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import de.jrpie.android.launcher.R
 import de.jrpie.android.launcher.apps.AppFilter
@@ -52,15 +50,6 @@ class ListFragmentApps : Fragment(), UIObject {
             .registerOnSharedPreferenceChangeListener(sharedPreferencesListener)
     }
 
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-
-        binding.listAppsRview.layoutManager?.let {
-            LauncherPreferences.list().layout().updateLayoutManager(requireContext(), it)
-        }
-
-    }
-
     override fun onStop() {
         super.onStop()
         LauncherPreferences.getSharedPreferences()
@@ -79,9 +68,13 @@ class ListFragmentApps : Fragment(), UIObject {
                 appFilter = AppFilter(
                     requireContext(),
                     "",
-                    hiddenVisibility = listActivity.hiddenVisibility
+                    hiddenVisibility = listActivity.hiddenVisibility,
+                    // only in the list for opening apps, not when choosing one for a gesture
+                    // or looking at the hidden ones
+                    hideBoundApps = LauncherPreferences.apps().hideBoundApps()
+                            && listActivity.intention == AbstractListActivity.Companion.Intention.VIEW
+                            && listActivity.hiddenVisibility != AppFilter.Companion.AppSetVisibility.EXCLUSIVE
                 ),
-                layout = LauncherPreferences.list().layout(),
                 nameFormat = LauncherPreferences.list().appNameFormat()
             )
 
@@ -90,13 +83,9 @@ class ListFragmentApps : Fragment(), UIObject {
         binding.listAppsRview.apply {
             // improve performance (since content changes don't change the layout size)
             setHasFixedSize(true)
-            layoutManager = LauncherPreferences.list().layout().layoutManager(context)
-                .also {
-                    if (LauncherPreferences.list().reverseLayout()) {
-                        (it as? LinearLayoutManager)?.reverseLayout = true
-                        (it as? GridLayoutManager)?.reverseLayout = true
-                    }
-                }
+            layoutManager = LinearLayoutManager(context).also {
+                it.reverseLayout = LauncherPreferences.list().reverseLayout()
+            }
             adapter = appsRecyclerAdapter
         }
 

@@ -7,7 +7,6 @@ import de.jrpie.android.launcher.R;
 import de.jrpie.android.launcher.actions.lock.LockMethod;
 import de.jrpie.android.launcher.icons.IconPackHandle;
 import de.jrpie.android.launcher.preferences.list.AppNameFormat;
-import de.jrpie.android.launcher.preferences.list.ListLayout;
 import de.jrpie.android.launcher.preferences.serialization.IconPackHandleSerializer;
 import de.jrpie.android.launcher.preferences.serialization.MapAbstractAppInfoStringPreferenceSerializer;
 import de.jrpie.android.launcher.preferences.serialization.SetAbstractAppInfoPreferenceSerializer;
@@ -38,8 +37,8 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                         @Preference(name = "hide_bound_apps", type = boolean.class, defaultValue = "true"),
                 }),
                 @PreferenceGroup(name = "list", prefix = "settings_list_", suffix = "_key", value = {
-                        @Preference(name = "layout", type = ListLayout.class, defaultValue = "DEFAULT"),
                         @Preference(name = "reverse_layout", type = boolean.class, defaultValue = "false"),
+                        @Preference(name = "hold_icon_to_block", type = boolean.class, defaultValue = "true"),
                         @Preference(name = "app_name_format", type = AppNameFormat.class, defaultValue = "DEFAULT")
                 }),
                 @PreferenceGroup(name = "gestures", prefix = "settings_gesture_", suffix = "_key", value = {

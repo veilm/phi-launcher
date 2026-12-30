@@ -10,12 +10,13 @@ This is a fork of [μLauncher](https://github.com/jrpie/launcher) 0.2.13. Change
 - Settings can be exported to a file and imported again
 	- there is also always a current copy for ADB: `adb pull /sdcard/Android/data/net.crease.launcher/files/settings.json`
 - After a crash, the launcher says so the next time it opens, instead of asking for permission to send notifications
-- Long-pressing an app lists `Time-block…` first, and hiding and uninstalling last
-- Removed: widgets (the clock is a fixed part of the home screen), favorites, music actions, private space, translations, the blue, green and amber themes, the "Install apps" button, and reading the settings of old μLauncher versions
+- Holding an app's icon opens its time-block dialog, and holding its name the usual menu (can be turned off)
+- Removed: widgets (the clock is a fixed part of the home screen), favorites, music actions, private space, translations, the blue, green and amber themes, the text and grid layouts of the app list, the "Install apps" button, and reading the settings of old μLauncher versions
 - Other defaults: only a few gestures are set (swipe up, hold, time, date, volume buttons), dynamic colors, grayscale icons, web search from the app list, apps with a gesture aren't in the list, and the system's font with serif monospace for the clock
 - Apps that Android has paused say so in the list
 - The settings open on the tab used last
-- Going home from the app list or the settings, the dimmed background no longer disappears before the rest
+- Going home from the app list or the settings, they disappear at once instead of half a second later
+- Apps with a gesture are only left out of the list for opening apps, not when choosing an app for a gesture
 - Its own app ID (`net.crease.launcher`), so it can be installed next to μLauncher
 
 `docs/` is still μLauncher's documentation.

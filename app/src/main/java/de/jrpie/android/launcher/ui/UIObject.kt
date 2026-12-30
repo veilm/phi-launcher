@@ -156,6 +156,22 @@ abstract class UIObjectActivity : AppCompatActivity(), UIObject {
         super<UIObject>.onStart()
     }
 
+    private var finishedItself = false
+
+    override fun finish() {
+        finishedItself = true
+        super.finish()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        // When Android closes this because the user went home, its swipe animation keeps the closed
+        // window on the screen for another half second (Android 17). Show what's behind it instead.
+        if (isFinishing && !finishedItself) {
+            window.decorView.alpha = 0f
+        }
+    }
+
     override fun getTheme(): Resources.Theme? {
         return modifyTheme(super.getTheme())
     }

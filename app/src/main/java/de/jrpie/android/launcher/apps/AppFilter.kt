@@ -12,7 +12,8 @@ import java.util.Locale
 class AppFilter(
     var context: Context,
     var query: String,
-    var hiddenVisibility: AppSetVisibility = AppSetVisibility.HIDDEN
+    var hiddenVisibility: AppSetVisibility = AppSetVisibility.HIDDEN,
+    private val hideBoundApps: Boolean = false
 ): FilterHelper() {
 
     operator fun invoke(apps: List<AbstractDetailedAppInfo>): List<AbstractDetailedAppInfo> {
@@ -25,7 +26,7 @@ class AppFilter(
             hiddenVisibility.predicate(hidden, info)
         }
 
-        if (LauncherPreferences.apps().hideBoundApps()) {
+        if (hideBoundApps) {
             val boundApps = Gesture.entries
                 .filter(Gesture::isEnabled)
                 .mapNotNull { g -> Action.forGesture(g) }

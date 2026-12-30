@@ -8,7 +8,6 @@ import android.graphics.Rect
 import android.graphics.drawable.DrawableWrapper
 import android.os.Build
 import android.view.LayoutInflater
-import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
@@ -30,7 +29,6 @@ import de.jrpie.android.launcher.limits.refuseIfBlocked
 import de.jrpie.android.launcher.limits.showBlockDialog
 import de.jrpie.android.launcher.preferences.LauncherPreferences
 import de.jrpie.android.launcher.preferences.list.AppNameFormat
-import de.jrpie.android.launcher.preferences.list.ListLayout
 import de.jrpie.android.launcher.ui.list.AbstractListActivity
 import de.jrpie.android.launcher.ui.transformMonochrome
 
@@ -42,9 +40,6 @@ import de.jrpie.android.launcher.ui.transformMonochrome
  * @param intention - why the list is displayed ("view", "pick")
  * @param forGesture - the action which an app is chosen for (when the intention is "pick")
  */
-// between "rename" and "hide" in menu_app.xml
-private const val SHORTCUTS_ORDER = 4
-
 @SuppressLint("NotifyDataSetChanged")
 class AppsRecyclerAdapter(
     val activity: Activity,
@@ -52,7 +47,6 @@ class AppsRecyclerAdapter(
     private val intention: AbstractListActivity.Companion.Intention = AbstractListActivity.Companion.Intention.VIEW,
     private val forGesture: String? = "",
     private var appFilter: AppFilter = AppFilter(activity, ""),
-    private val layout: ListLayout,
     private val nameFormat: AppNameFormat
 ) :
     RecyclerView.Adapter<AppsRecyclerAdapter.ViewHolder>() {
@@ -92,19 +86,13 @@ class AppsRecyclerAdapter(
 
 
     override fun onBindViewHolder(viewHolder: ViewHolder, i: Int) {
-        var appLabel = appsListDisplayed[i].getCustomLabel(activity)
+        val appLabel = appsListDisplayed[i].getCustomLabel(activity)
 
         val appIcon = appsListDisplayed[i].getIcon(activity)
 
         viewHolder.img.transformMonochrome(grayscale)
         viewHolder.img.setImageDrawable(appIcon?.constantState?.newDrawable() ?: appIcon)
 
-        if (layout.useBadgedText) {
-            appLabel = activity.packageManager.getUserBadgedLabel(
-                appLabel,
-                appsListDisplayed[i].getUser(activity)
-            ).toString()
-        }
         val name = nameFormat.format(appLabel)
         viewHolder.textView.text =
             if ((appsListDisplayed[i] as? DetailedAppInfo)?.paused == true) {
@@ -123,10 +111,13 @@ class AppsRecyclerAdapter(
                 )
             }
             viewHolder.img.setOnLongClickListener {
-                showOptionsPopup(
-                    viewHolder,
-                    appsListDisplayed[i]
-                )
+                val appInfo = appsListDisplayed[i]
+                if (LauncherPreferences.list().holdIconToBlock() && appInfo is DetailedAppInfo) {
+                    showBlockDialog(activity, appInfo.getRawInfo().packageName)
+                    true
+                } else {
+                    showOptionsPopup(viewHolder, appInfo)
+                }
             }
             // ensure onClicks are actually caught
             viewHolder.textView.setOnClickListener { viewHolder.onClick(viewHolder.textView) }
@@ -150,9 +141,7 @@ class AppsRecyclerAdapter(
         val popup = PopupMenu(activity, viewHolder.img)
         popup.inflate(R.menu.menu_app)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            if (LauncherPreferences.list().layout() != ListLayout.TEXT) {
-                popup.setForceShowIcon(true)
-            }
+            popup.setForceShowIcon(true)
         }
 
         if (!appInfo.isRemovable()) {
@@ -187,7 +176,7 @@ class AppsRecyclerAdapter(
                         override fun getIntrinsicWidth(): Int = iconSize
                         override fun getIntrinsicHeight(): Int = iconSize
                     }
-                    popup.menu.add(Menu.NONE, Menu.NONE, SHORTCUTS_ORDER, shortcutInfo.shortLabel).apply {
+                    popup.menu.add(shortcutInfo.shortLabel).apply {
                         icon = fixedIcon
                         setOnMenuItemClickListener {
                             if (!refuseIfBlocked(activity, shortcutInfo.`package`)) {
@@ -236,7 +225,7 @@ class AppsRecyclerAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
-        val view: View = inflater.inflate(layout.layoutResource, parent, false)
+        val view: View = inflater.inflate(R.layout.list_apps_row, parent, false)
         val viewHolder = ViewHolder(view)
         return viewHolder
     }
