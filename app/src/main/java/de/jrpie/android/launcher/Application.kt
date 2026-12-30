@@ -120,7 +120,7 @@ class Application : android.app.Application() {
         // DynamicColors.applyToActivitiesIfAvailable(this)
 
         Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
-            sendCrashNotification(this@Application, throwable)
+            saveCrash(this@Application, throwable)
             exitProcess(1)
         }
 
@@ -172,8 +172,6 @@ class Application : android.app.Application() {
             removeUnusedShortcuts(this)
         }
         loadApps()
-
-        createNotificationChannels(this)
     }
 
     fun getCustomAppNames(): HashMap<AbstractAppInfo, String> {

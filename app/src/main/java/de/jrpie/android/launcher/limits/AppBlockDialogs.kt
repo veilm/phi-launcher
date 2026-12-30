@@ -4,17 +4,16 @@ import android.app.AlertDialog
 import android.app.TimePickerDialog
 import android.content.Context
 import android.content.pm.PackageManager
-import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.text.format.DateFormat
 import android.view.Gravity
 import android.view.LayoutInflater
-import android.widget.Button
-import android.widget.CheckedTextView
+import android.view.View
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.core.graphics.ColorUtils
 import de.jrpie.android.launcher.R
 import java.text.DateFormatSymbols
 import java.util.Calendar
@@ -52,7 +51,7 @@ private fun describe(context: Context, hours: BlockedHours): String {
     } else {
         WEEKDAYS.filter { it in hours.days }.joinToString(" ") { names[it] }
     }
-    return "${formatMinute(context, hours.from)} – ${formatMinute(context, hours.to)}, $days"
+    return "$days, ${formatMinute(context, hours.from)} – ${formatMinute(context, hours.to)}"
 }
 
 /** What the long-press menu's "Block…" opens. */
@@ -100,7 +99,9 @@ private fun showBlockForDialog(context: Context, packageName: String, block: App
     }
     val items = HOURS_TO_BLOCK.zip(ends).map { (hours, end) ->
         val duration = context.resources.getQuantityString(R.plurals.block_hours_count, hours, hours)
-        context.getString(R.string.block_for_item, duration, formatEnd(context, end))
+        // the blocked hours can make it longer
+        val opens = block.copy(until = end.timeInMillis).openAgain(Calendar.getInstance()) ?: end
+        context.getString(R.string.block_for_item, duration, formatEnd(context, opens))
     }
     dialog(context)
         .setTitle(context.getString(R.string.block_for_title, appLabel(context, packageName)))
@@ -122,7 +123,14 @@ private fun showBlockedHoursDialog(context: Context, packageName: String, block:
     val view = LayoutInflater.from(builder.context).inflate(R.layout.dialog_blocked_hours, null)
     val summary = view.findViewById<TextView>(R.id.dialog_blocked_hours_summary)
 
-    fun updateSummary() {
+    fun time(id: Int) = view.findViewById<View>(id).findViewWithTag<TextView>("time")
+
+    fun update() {
+        time(R.id.dialog_blocked_hours_from).text = formatMinute(context, from)
+        time(R.id.dialog_blocked_hours_to).text = formatMinute(context, to)
+        view.findViewById<TextView>(R.id.dialog_blocked_hours_to_label).setText(
+            if (to > from) R.string.block_hours_to else R.string.block_hours_to_next_day
+        )
         summary.text = if (days.isEmpty()) {
             context.getString(R.string.block_hours_no_days)
         } else {
@@ -130,29 +138,25 @@ private fun showBlockedHoursDialog(context: Context, packageName: String, block:
         }
     }
 
-    fun timeButton(id: Int, get: () -> Int, set: (Int) -> Unit) {
-        view.findViewById<Button>(id).apply {
-            text = formatMinute(context, get())
-            setOnClickListener {
-                TimePickerDialog(builder.context, { _, hour, minute ->
-                    set(hour * 60 + minute)
-                    text = formatMinute(context, get())
-                    updateSummary()
-                }, get() / 60, get() % 60, DateFormat.is24HourFormat(context)).show()
-            }
+    fun pickTime(id: Int, get: () -> Int, set: (Int) -> Unit) {
+        view.findViewById<View>(id).setOnClickListener {
+            TimePickerDialog(context, R.style.AlertDialogCustom, { _, hour, minute ->
+                set(hour * 60 + minute)
+                update()
+            }, get() / 60, get() % 60, DateFormat.is24HourFormat(context)).show()
         }
     }
-    timeButton(R.id.dialog_blocked_hours_from, { from }, { from = it })
-    timeButton(R.id.dialog_blocked_hours_to, { to }, { to = it })
+    pickTime(R.id.dialog_blocked_hours_from, { from }, { from = it })
+    pickTime(R.id.dialog_blocked_hours_to, { to }, { to = it })
 
     val row = view.findViewById<LinearLayout>(R.id.dialog_blocked_hours_days)
     WEEKDAYS.forEach { day ->
-        row.addView(dayButton(builder.context, day, summary.currentTextColor, day in days) { on ->
+        row.addView(dayButton(builder.context, day, day in days) { on ->
             if (on) days.add(day) else days.remove(day)
-            updateSummary()
+            update()
         })
     }
-    updateSummary()
+    update()
 
     builder.setTitle(context.getString(R.string.block_hours_title, appLabel(context, packageName)))
         .setView(view)
@@ -169,34 +173,42 @@ private fun showBlockedHoursDialog(context: Context, packageName: String, block:
     builder.show()
 }
 
-/** Filled when the day is on, a faint outline when it's off. */
+/** A circle: filled when the day is on, only an outline when it's off. */
 private fun dayButton(
-    context: Context, day: Int, color: Int, checked: Boolean, onChange: (Boolean) -> Unit
-) = CheckedTextView(context).apply {
-    val dp = resources.displayMetrics.density
+    context: Context, day: Int, checked: Boolean, onChange: (Boolean) -> Unit
+): View {
+    val dp = context.resources.displayMetrics.density
     val name = DateFormatSymbols.getInstance().weekdays[day]
-    text = name.take(2)
-    contentDescription = name
-    gravity = Gravity.CENTER
-    layoutParams = LinearLayout.LayoutParams(0, (40 * dp).toInt(), 1f).apply {
-        setMargins((2 * dp).toInt(), 0, (2 * dp).toInt(), 0)
+    val circle = TextView(context).apply {
+        text = name.take(1)
+        contentDescription = name
+        textSize = 15f
+        gravity = Gravity.CENTER
+        layoutParams = FrameLayout.LayoutParams((38 * dp).toInt(), (38 * dp).toInt(), Gravity.CENTER)
     }
 
     fun update() {
-        val faint = ColorUtils.setAlphaComponent(color, 110)
-        val inverse = if (ColorUtils.calculateLuminance(color or (0xff shl 24)) > 0.5) Color.BLACK else Color.WHITE
-        setTextColor(if (isChecked) inverse else faint)
-        background = GradientDrawable().apply {
-            cornerRadius = 8 * dp
-            if (isChecked) setColor(color) else setStroke(dp.toInt(), faint)
+        val on = circle.isSelected
+        circle.typeface = if (on) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+        circle.setTextColor(context.getColor(if (on) R.color.dialog_background else R.color.dialog_text_dim))
+        circle.background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            if (on) setColor(context.getColor(R.color.dialog_accent))
+            else setStroke(dp.toInt(), context.getColor(R.color.dialog_field))
         }
     }
-    isChecked = checked
+    circle.isSelected = checked
     update()
-    setOnClickListener {
-        isChecked = !isChecked
-        update()
-        onChange(isChecked)
+
+    // the whole column can be tapped
+    return FrameLayout(context).apply {
+        layoutParams = LinearLayout.LayoutParams(0, (44 * dp).toInt(), 1f)
+        addView(circle)
+        setOnClickListener {
+            circle.isSelected = !circle.isSelected
+            update()
+            onChange(circle.isSelected)
+        }
     }
 }
 

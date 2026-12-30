@@ -8,7 +8,6 @@
         tools:ignore="PackageVisibilityPolicy,QueryAllPackagesPermission" />
     <uses-permission android:name="android.permission.ACCESS_HIDDEN_PROFILES" />
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".Application"
@@ -71,9 +70,6 @@
         </activity>
         <activity
             android:name=".ui.LegalInfoActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.ReportCrashActivity"
             android:exported="false" />
 
         <receiver

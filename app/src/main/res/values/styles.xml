@@ -168,12 +168,44 @@
         <item name="android:popupBackground">?attr/cardBackgroundColor</item>
     </style>
 
-    <style name="AlertDialogCustom" parent="Theme.AppCompat.Light.Dialog.Alert">
-        <item name="android:color">#000000</item>
-        <item name="android:textColor">@color/text_color_toggle</item>
+    <style name="AlertDialogCustom" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="colorAccent">@color/dialog_accent</item>
+        <item name="android:colorAccent">@color/dialog_accent</item>
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="android:listPreferredItemPaddingLeft">24dp</item>
+        <item name="android:listPreferredItemPaddingRight">24dp</item>
+        <item name="android:listPreferredItemPaddingStart">24dp</item>
+        <item name="android:listPreferredItemPaddingEnd">24dp</item>
+        <item name="android:textColor">#fff</item>
+        <item name="android:textColorPrimary">#fff</item>
         <item name="android:shadowRadius">0</item>
         <item name="android:shadowDx">0</item>
         <item name="android:shadowDy">0</item>
+    </style>
+
+    <style name="DialogTime">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/dialog_field</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="DialogTimeLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/dialog_text_dim</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="DialogTimeValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#fff</item>
+        <item name="android:textSize">28sp</item>
     </style>
 
     <style name="AlertDialogDanger" parent="AlertDialogCustom">

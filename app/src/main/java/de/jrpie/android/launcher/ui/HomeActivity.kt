@@ -10,6 +10,7 @@ import de.jrpie.android.launcher.actions.LauncherAction
 import de.jrpie.android.launcher.databinding.ActivityHomeBinding
 import de.jrpie.android.launcher.openTutorial
 import de.jrpie.android.launcher.preferences.LauncherPreferences
+import de.jrpie.android.launcher.showCrashIfAny
 import de.jrpie.android.launcher.ui.util.LauncherGestureActivity
 
 
@@ -54,6 +55,7 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
         if (!LauncherPreferences.internal().started()) {
             openTutorial(this)
         }
+        showCrashIfAny(this)
 
         LauncherPreferences.getSharedPreferences()
             .registerOnSharedPreferenceChangeListener(sharedPreferencesListener)

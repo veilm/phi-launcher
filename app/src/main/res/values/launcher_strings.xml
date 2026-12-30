@@ -1,28 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_blocked_apps_key" translatable="false">blocked_apps.list</string>
-    <string name="settings_blocked_apps">Blocked apps</string>
-    <string name="settings_blocked_apps_summary">To block an app, long-press it in the app list.</string>
-    <string name="block_list_empty">No app is blocked. Long-press one in the app list to block it.</string>
-    <string name="block_menu">Block…</string>
-    <string name="block_for">Block for a while…</string>
-    <string name="block_for_title">Block %1$s for</string>
+    <string name="settings_blocked_apps">Time-blocked apps</string>
+    <string name="settings_blocked_apps_summary">To time-block an app, long-press it in the app list.</string>
+    <string name="block_list_empty">No app is time-blocked. Long-press one in the app list to time-block it.</string>
+    <string name="block_menu">Time-block…</string>
+    <string name="block_for">Time-block for a while…</string>
+    <string name="block_for_title">Time-block %1$s for</string>
     <string name="block_for_item">%1$s (until %2$s)</string>
     <plurals name="block_hours_count">
         <item quantity="one">%d hour</item>
         <item quantity="other">%d hours</item>
     </plurals>
-    <string name="block_until">Block until %1$s</string>
-    <string name="block_until_now">Blocked until %1$s</string>
-    <string name="block_end_early">End this block early</string>
-    <string name="block_hours">Set blocked hours…</string>
-    <string name="block_hours_set">Blocked hours: %1$s</string>
-    <string name="block_hours_title">Blocked hours: %1$s</string>
-    <string name="block_hours_to">to</string>
+    <string name="block_until">Time-block until %1$s</string>
+    <string name="block_until_now">Time-blocked until %1$s</string>
+    <string name="block_end_early">End this time-block early</string>
+    <string name="block_hours">Set time-block hours…</string>
+    <string name="block_hours_set">Time-block hours: %1$s</string>
+    <string name="block_hours_title">Time-block hours: %1$s</string>
+    <string name="block_hours_from">From</string>
+    <string name="block_hours_to">To</string>
+    <string name="block_hours_to_next_day">To (next day)</string>
     <string name="block_hours_no_days">No days chosen</string>
     <string name="block_hours_remove">Remove</string>
-    <string name="block_every_day">every day</string>
-    <string name="block_refused">%1$s is blocked until %2$s</string>
+    <string name="block_every_day">Every day</string>
+    <string name="block_refused">%1$s is time-blocked until %2$s</string>
     <string name="settings_section_backup">Backup</string>
     <string name="settings_export_key" translatable="false">backup.export</string>
     <string name="settings_export">Export settings</string>
@@ -32,4 +34,7 @@
     <string name="settings_exported">Settings exported</string>
     <string name="settings_export_failed">Couldn\'t write the file</string>
     <string name="settings_import_failed">Nothing changed: this isn\'t a settings file from this launcher</string>
+    <string name="crash_title">φLauncher crashed</string>
+    <string name="crash_message">Sorry! It happened since you last opened it. The report may contain names of your apps.</string>
+    <string name="crash_copy">Copy report</string>
 </resources>

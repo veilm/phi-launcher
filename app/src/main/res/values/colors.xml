@@ -27,5 +27,9 @@
 
 
     <color name="ic_launcher_background">#000000</color>
+    <color name="dialog_background">#252827</color>
+    <color name="dialog_field">#3c3f3e</color>
+    <color name="dialog_accent">#8c9eff</color>
+    <color name="dialog_text_dim">#b0b5b3</color>
 </resources>
 
